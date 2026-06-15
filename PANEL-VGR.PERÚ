@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel VGR Free Fire</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#111;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.panel{
+    width:420px;
+    background:#1e1e1e;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(255,152,0,.4);
+}
+
+.header{
+    background:#ff9800;
+    padding:20px;
+    text-align:center;
+}
+
+.tabs{
+    display:flex;
+}
+
+.tab{
+    flex:1;
+    padding:12px;
+    border:none;
+    background:#2a2a2a;
+    color:white;
+    cursor:pointer;
+}
+
+.tab:hover{
+    background:#333;
+}
+
+.content{
+    padding:20px;
+}
+
+.section{
+    display:none;
+}
+
+.section.active{
+    display:block;
+}
+
+.card{
+    background:#2a2a2a;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#ff9800;
+    color:white;
+}
+
+h2{
+    color:#ff9800;
+    margin-bottom:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="panel">
+
+```
+<div class="header">
+    <h1>🔥 Panel VGR</h1>
+</div>
+
+<div class="tabs">
+    <button class="tab" onclick="showTab('perfil')">Perfil</button>
+    <button class="tab" onclick="showTab('ajustes')">Ajustes</button>
+</div>
+
+<div class="content">
+
+    <div id="perfil" class="section active">
+        <div class="card">
+            <h2>Perfil</h2>
+            <p>Jugador: Adriano</p>
+            <p>Nivel: 65</p>
+            <p>Rango: Heroico</p>
+        </div>
+    </div>
+
+    <div id="ajustes" class="section">
+
+        <div class="card">
+            <h2>Puntería</h2>
+            <p>General: 92</p>
+            <p>Punto Rojo: 85</p>
+            <p>Mira 2X: 78</p>
+            <p>Mira 4X: 68</p>
+            <p>Mira Franco (AWM): 45</p>
+            <p>Mira Libre: 75</p>
+            <p>Botón de disparo: 55%</p>
+        </div>
+
+        <div class="card">
+            <h2>🎯 Generador de Sensibilidad</h2>
+            <button onclick="generarSensibilidad()">
+                Generar Sensibilidad
+            </button>
+
+            <div id="resultado" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="card">
+            <h2>📷 Cámara</h2>
+
+            <button onclick="document.getElementById('camera').click()">
+                Abrir Cámara
+            </button>
+
+            <input
+                type="file"
+                id="camera"
+                accept="image/*"
+                capture="environment"
+                style="display:none;"
+            >
+        </div>
+
+        <div class="card">
+            <h2>🔥 VGR</h2>
+
+            <button onclick="window.open('https://www.VGRPERU.com','_blank')">
+                Abrir VGR
+            </button>
+        </div>
+
+    </div>
+
+</div>
+```
+
+</div>
+
+<script>
+
+function showTab(tabId){
+    document.querySelectorAll('.section').forEach(sec=>{
+        sec.classList.remove('active');
+    });
+
+    document.getElementById(tabId).classList.add('active');
+}
+
+function generarSensibilidad(){
+
+    const esMovil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if(esMovil){
+        document.getElementById("resultado").innerHTML = `
+            <p>📱 Móvil detectado</p>
+            <p>General: 95</p>
+            <p>Punto Rojo: 90</p>
+            <p>Mira 2X: 85</p>
+            <p>Mira 4X: 75</p>
+            <p>Mira Franco: 50</p>
+            <p>Botón de disparo: 55%</p>
+        `;
+    }else{
+        document.getElementById("resultado").innerHTML = `
+            <p>🖥️ PC detectada</p>
+            <p>General: 92</p>
+            <p>Punto Rojo: 85</p>
+            <p>Mira 2X: 78</p>
+            <p>Mira 4X: 68</p>
+            <p>Mira Franco: 45</p>
+            <p>Botón de disparo: 55%</p>
+        `;
+    }
+}
+
+</script>
+
+</body>
+</html>
